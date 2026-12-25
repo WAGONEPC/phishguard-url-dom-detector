@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Raw / large datasets (avoid committing raw files)
+dataset/*.arff
+dataset/*.zip
+dataset/*.docx
+data/raw/
+data/processed/
+*.csv
+*.parquet
+
+# Trained model artifacts (keep small metadata only if needed)
+models/*.joblib
+models/*.pkl
+src/models/artifacts/*.joblib
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

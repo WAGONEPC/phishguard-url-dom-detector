@@ -1,0 +1,29 @@
+{
+  "dataset_name": "Phishing Websites (UCI Machine Learning Repository)",
+  "source_file": "dataset/Training Dataset.arff",
+  "target_column": "Result",
+  "target_mapping": {
+    "-1": "Phishing (dipetakan menjadi 1 / positif)",
+    "1": "Legitimate (dipetakan menjadi 0 / negatif)"
+  },
+  "feature_values": {
+    "-1": "Indikasi Phishing",
+    "0": "Mencurigakan (Suspicious)",
+    "1": "Indikasi Sah (Legitimate)"
+  },
+  "split_strategy": {
+    "method": "stratified_train_test_split",
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "features": [
+    "having_IP_Address", "URL_Length", "Shortining_Service", "having_At_Symbol",
+    "double_slash_redirecting", "Prefix_Suffix", "having_Sub_Domain", "SSLfinal_State",
+    "Domain_registeration_length", "Favicon", "port", "HTTPS_token",
+    "Request_URL", "URL_of_Anchor", "Links_in_tags", "SFH",
+    "Submitting_to_email", "Abnormal_URL", "Redirect", "on_mouseover",
+    "RightClick", "popUpWidnow", "Iframe", "age_of_domain",
+    "DNSRecord", "web_traffic", "Page_Rank", "Google_Index",
+    "Links_pointing_to_page", "Statistical_report"
+  ]
+}

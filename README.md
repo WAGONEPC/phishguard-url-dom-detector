@@ -66,10 +66,12 @@ phishguard-url-dom-detector/
 
 1. **UCI Phishing Websites (`dataset/Training Dataset.arff`)**
    - Sumber: *UCI Machine Learning Repository* (Mohammad, Thabtah, & McCluskey, 2015)
+   - Link Download: [archive.ics.uci.edu/dataset/327/phishing websites](https://archive.ics.uci.edu/dataset/327/phishing%20websites)
    - Ukuran: `11.055` baris × `31` kolom (`30` fitur diskret `-1, 0, 1` + `1` target `Result`)
    - Kelas: `6.157` *Legitimate* (`55,7%`) dan `4.898` *Phishing* (`44,3%`)
 2. **Kaggle Malicious URLs (`dataset/malicious_phish.csv`)**
-   - Sumber: [sid321axn/malicious-urls-dataset](https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset)
+   - Sumber: *Kaggle* (`sid321axn/malicious-urls-dataset`)
+   - Link Download: [kaggle.com/datasets/sid321axn/malicious-urls-dataset](https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset?resource=download)
    - Ukuran awal: `651.191` baris (`641.119` baris unik setelah deduplikasi)
    - Distribusi awal: `benign` (`428.103`), `defacement` (`96.457`), `phishing` (`94.111`), `malware` (`32.520`)
 

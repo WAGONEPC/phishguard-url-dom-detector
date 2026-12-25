@@ -1,0 +1,53 @@
+{
+  "dataset_rows": {
+    "kaggle_dedup": 641119,
+    "uci_arff": 11055,
+    "total_combined": 652174,
+    "train_before_smote": 521739,
+    "train_after_smote": 694778,
+    "test_pure": 130435
+  },
+  "best_model": "HistGradientBoosting",
+  "results": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.7101,
+      "precision": 0.5498,
+      "recall": 0.7313,
+      "f1_score": 0.6277,
+      "roc_auc": 0.7489,
+      "false_positive": 26095,
+      "false_negative": 11713
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.7096,
+      "precision": 0.5476,
+      "recall": 0.7541,
+      "f1_score": 0.6345,
+      "roc_auc": 0.7508,
+      "false_positive": 27152,
+      "false_negative": 10720
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.7097,
+      "precision": 0.5476,
+      "recall": 0.7541,
+      "f1_score": 0.6345,
+      "roc_auc": 0.7508,
+      "false_positive": 27152,
+      "false_negative": 10719
+    },
+    {
+      "model": "HistGradientBoosting",
+      "accuracy": 0.7097,
+      "precision": 0.5477,
+      "recall": 0.7539,
+      "f1_score": 0.6345,
+      "roc_auc": 0.7508,
+      "false_positive": 27138,
+      "false_negative": 10725
+    }
+  ]
+}

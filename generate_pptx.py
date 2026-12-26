@@ -169,7 +169,7 @@ add_bullets(s3, [
 s4 = prs.slides.add_slide(blank_layout)
 add_header(s4, "3. Eksplorasi Data (EDA): Distribusi & Korelasi", "Keseimbangan kelas dan korelasi fitur terhadap target Phishing (1)", 4)
 
-img_eda = Path("eda_distribusi_korelasi.png")
+img_eda = Path("assets/eda_distribusi_korelasi.png")
 if img_eda.exists():
     s4.shapes.add_picture(str(img_eda), Inches(0.7), Inches(1.5), width=Inches(11.9))
 
@@ -182,8 +182,8 @@ add_text(
 s5 = prs.slides.add_slide(blank_layout)
 add_header(s5, "4. Analisis & Seleksi Fitur", "Fitur paling berpengaruh berdasarkan Mutual Information dan Random Forest", 5)
 
-img_mi = Path("eda_mutual_information.png")
-img_fi = Path("eval_feature_importance.png")
+img_mi = Path("assets/eda_mutual_information.png")
+img_fi = Path("assets/eval_feature_importance.png")
 if img_mi.exists():
     s5.shapes.add_picture(str(img_mi), Inches(0.55), Inches(1.55), width=Inches(6.0))
 if img_fi.exists():
@@ -252,8 +252,8 @@ add_text(
 s7 = prs.slides.add_slide(blank_layout)
 add_header(s7, "6. Evaluasi Visual: Confusion Matrix & Kurva ROC", "Perbandingan performa klasifikasi dan kemampuan pemisahan kelas", 7)
 
-img_cm = Path("eval_confusion_matrix.png")
-img_roc = Path("eval_roc_curve.png")
+img_cm = Path("assets/eval_confusion_matrix.png")
+img_roc = Path("assets/eval_roc_curve.png")
 if img_cm.exists():
     s7.shapes.add_picture(str(img_cm), Inches(0.55), Inches(1.5), width=Inches(6.2))
 if img_roc.exists():
@@ -298,6 +298,67 @@ add_bullets(s9, [
 add_text(
     s9, "Terima Kasih  •  Sesi Tanya Jawab",
     Inches(0.7), Inches(6.6), Inches(11.93), Inches(0.4), size=16, bold=True, color=TEAL, align=PP_ALIGN.CENTER
+)
+
+# ==================== SLIDE 10: ALUR SISTEM 8 TAHAP ====================
+s_flow = prs.slides.add_slide(blank_layout)
+add_header(s_flow, "9. Alur Sistem 8 Tahap (Pipeline Gabungan + SMOTE)", "Arsitektur end-to-end dari akuisisi data hingga inferensi URL baru", 10)
+img_flow = Path("assets/alur_sistem_8_tahap.png")
+if img_flow.exists():
+    s_flow.shapes.add_picture(str(img_flow), Inches(3.35), Inches(1.32), height=Inches(5.6))
+
+# ==================== SLIDE 11: EKSPERIMEN 2 GABUNGAN + SMOTE ====================
+s_exp2 = prs.slides.add_slide(blank_layout)
+add_header(s_exp2, "10. Eksperimen 2: Gabungan Kaggle + UCI + SMOTE", "652.174 baris (8 fitur leksikal URL bersama) • Data uji murni: 130.435 baris", 11)
+
+img_smote = Path("assets/combined_smote.png")
+if img_smote.exists():
+    s_exp2.shapes.add_picture(str(img_smote), Inches(0.65), Inches(1.55), width=Inches(5.9))
+
+rows_exp2 = [
+    ["Model", "Acc", "F1", "AUC"],
+    ["HistGradientBoosting ★", "0.7097", "0.6345", "0.7508"],
+    ["Random Forest", "0.7097", "0.6345", "0.7508"],
+    ["Decision Tree", "0.7096", "0.6345", "0.7508"],
+    ["Logistic Regression", "0.7101", "0.6277", "0.7489"],
+]
+t2_shape = s_exp2.shapes.add_table(5, 4, Inches(6.85), Inches(1.65), Inches(5.8), Inches(2.5))
+t2 = t2_shape.table
+for i, w in enumerate([2.7, 1.0, 1.0, 1.1]):
+    t2.columns[i].width = Inches(w)
+for r_idx, row in enumerate(rows_exp2):
+    for c_idx, val in enumerate(row):
+        cell = t2.cell(r_idx, c_idx)
+        cell.text = val
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+        p = cell.text_frame.paragraphs[0]
+        p.alignment = PP_ALIGN.LEFT if c_idx == 0 else PP_ALIGN.CENTER
+        run = p.runs[0]
+        run.font.name = FONT
+        if r_idx == 0:
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = NAVY
+            run.font.size = Pt(12)
+            run.font.bold = True
+            run.font.color.rgb = WHITE
+        elif r_idx == 1:
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = RGBColor(0xE6, 0xF4, 0xF1)
+            run.font.size = Pt(12)
+            run.font.bold = True
+            run.font.color.rgb = NAVY
+        else:
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = WHITE if r_idx % 2 == 0 else RGBColor(0xF1, 0xF5, 0xF9)
+            run.font.size = Pt(11.5)
+            run.font.color.rgb = SLATE
+
+add_rect(s_exp2, Inches(6.85), Inches(4.45), Inches(5.8), Inches(1.85), WHITE, BORDER)
+add_rect(s_exp2, Inches(6.85), Inches(4.45), Inches(0.08), Inches(1.85), CORAL)
+add_text(s_exp2, "Temuan Riset Utama", Inches(7.1), Inches(4.62), Inches(5.3), Inches(0.35), size=14, bold=True, color=NAVY)
+add_text(
+    s_exp2, "Meskipun data naik 59× lipat (11K → 652K), tanpa fitur SSL, trafik, dan DOM/HTML performa mentok di ~71% Acc / 0,75 AUC. Kualitas fitur jauh lebih menentukan dari jumlah baris.",
+    Inches(7.1), Inches(5.02), Inches(5.3), Inches(1.15), size=12.5, color=SLATE
 )
 
 out_pptx = Path("Presentasi_Deteksi_Phishing.pptx")

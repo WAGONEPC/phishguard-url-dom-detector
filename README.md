@@ -10,17 +10,7 @@ Repositori ini menyajikan dua eksperimen yang saling melengkapi:
 
 ## 1. Alur Sistem (8 Tahap)
 
-```mermaid
-flowchart TD
-    A["1. Akuisisi Data\n(Kaggle malicious_phish.csv + UCI Training Dataset.arff)"] --> B["2. Exploratory Data Analysis (EDA)\nDistribusi kelas & identifikasi imbalanced data"]
-    B --> C["3. Data Preprocessing & Feature Engineering\nCleaning (dropna & duplikat), label biner (0=Aman, 1=Bahaya), ekstraksi fitur URL"]
-    C --> D["4. Data Splitting (80% Train : 20% Test)\nStratified split — data uji tetap murni"]
-    D -->|"80% Data Latih"| E["5. Penanganan Imbalance (SMOTE)\nOversampling kelas minoritas hanya di X_train (50:50)"]
-    E --> F["6. Training & Perbandingan 4 Model\nLogistic Regression, Decision Tree, Random Forest, Gradient Boosting"]
-    D -->|"20% Data Uji Murni"| G["7. Evaluasi Model\nAccuracy, Precision, Recall, F1-Score, ROC-AUC, Confusion Matrix"]
-    F --> G
-    G --> H["8. Inference / Deployment\nInput URL/HTML baru -> Ekstraksi fitur -> Prediksi Aman / Bahaya"]
-```
+![Alur Sistem Deteksi Phishing & URL Berbahaya (8 Tahap)](assets/alur_sistem_8_tahap.png)
 
 ---
 

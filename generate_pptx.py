@@ -71,7 +71,7 @@ def add_bullets(slide, items, left, top, width, height, size=15, color=SLATE, sp
         if isinstance(item, tuple):
             lead, rest = item
             r1 = p.add_run()
-            r1.text = f"• {lead} "
+            r1.text = f"{lead} "
             r1.font.name = FONT
             r1.font.size = Pt(size)
             r1.font.bold = True
@@ -83,7 +83,7 @@ def add_bullets(slide, items, left, top, width, height, size=15, color=SLATE, sp
             r2.font.color.rgb = color
         else:
             r = p.add_run()
-            r.text = f"• {item}"
+            r.text = f"{item}"
             r.font.name = FONT
             r.font.size = Pt(size)
             r.font.color.rgb = color
@@ -120,7 +120,7 @@ add_rect(s1, Inches(0), Inches(0), Inches(0.3), Inches(7.5), TEAL)
 add_rect(s1, Inches(0.3), Inches(5.3), Inches(13.033), Inches(0.03), CORAL)
 
 add_text(
-    s1, "TUGAS KELOMPOK  •  KEAMANAN SIBER BERBASIS SISTEM CERDAS",
+    s1, "TUGAS KELOMPOK  |  KEAMANAN SIBER BERBASIS SISTEM CERDAS",
     Inches(0.95), Inches(1.3), Inches(11.5), Inches(0.4), size=13, bold=True, color=TEAL
 )
 add_text(
@@ -128,11 +128,11 @@ add_text(
     Inches(0.95), Inches(1.95), Inches(11.2), Inches(1.9), size=42, bold=True, color=WHITE
 )
 add_text(
-    s1, "Dataset: Phishing Websites (UCI Machine Learning Repository  •  Training Dataset.arff)",
+    s1, "Dataset: Phishing Websites (UCI Machine Learning Repository  |  Training Dataset.arff)",
     Inches(0.95), Inches(4.05), Inches(11.2), Inches(0.45), size=16, color=RGBColor(0xCB, 0xD5, 0xE1)
 )
 add_text(
-    s1, "Kelompok: [Isi Kelompok A / B / C / D]\nAnggota: [Nama 1]  •  [Nama 2]  •  [Nama 3]  •  [Nama 4]",
+    s1, "Kelompok: [Isi Kelompok A / B / C / D]\nAnggota: [Nama 1], [Nama 2], [Nama 3], [Nama 4]",
     Inches(0.95), Inches(5.65), Inches(11.2), Inches(0.9), size=15, color=RGBColor(0xE2, 0xE8, 0xF0)
 )
 
@@ -296,7 +296,7 @@ add_bullets(s9, [
 ], Inches(1.15), Inches(2.1), Inches(11.0), Inches(3.8), size=16, space_after=16)
 
 add_text(
-    s9, "Terima Kasih  •  Sesi Tanya Jawab",
+    s9, "Terima Kasih  |  Sesi Tanya Jawab",
     Inches(0.7), Inches(6.6), Inches(11.93), Inches(0.4), size=16, bold=True, color=TEAL, align=PP_ALIGN.CENTER
 )
 
@@ -309,7 +309,7 @@ if img_flow.exists():
 
 # ==================== SLIDE 11: EKSPERIMEN 2 GABUNGAN + SMOTE ====================
 s_exp2 = prs.slides.add_slide(blank_layout)
-add_header(s_exp2, "10. Eksperimen 2: Gabungan Kaggle + UCI + SMOTE", "652.174 baris (8 fitur leksikal URL bersama) • Data uji murni: 130.435 baris", 11)
+add_header(s_exp2, "10. Eksperimen 2: Gabungan Kaggle + UCI + SMOTE", "652.174 baris (8 fitur leksikal URL bersama) | Data uji murni: 130.435 baris", 11)
 
 img_smote = Path("assets/combined_smote.png")
 if img_smote.exists():

@@ -214,7 +214,7 @@ set_bg_image(s4, "assets/bg_content_bl.png")
 add_text(s4, "02  Alur sistem 8 tahap", Inches(0.85), Inches(0.55), Inches(10.0), Inches(0.65), size=32, bold=True, color=INK)
 img_flow = Path("assets/alur_sistem_8_tahap.png")
 if img_flow.exists():
-    s4.shapes.add_picture(str(img_flow), Inches(3.45), Inches(1.22), height=Inches(5.95))
+    s4.shapes.add_picture(str(img_flow), Inches(0.55), Inches(1.28), width=Inches(12.2))
 
 # ==================== SLIDE 5: BIG NUMBERS DATASET ====================
 s5 = prs.slides.add_slide(blank_layout)
